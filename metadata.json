@@ -1,0 +1,6 @@
+{
+  "name": "Ihsan Tayar – Servis Tayar Pancit 24 Jam KL & Selangor",
+  "description": "Bantuan kecemasan tayar pancit, tukar tayar ganti, isi angin dan jumpstart bateri 24 jam terus ke lokasi anda di Kuala Lumpur & Selangor.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

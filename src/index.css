@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --color-navy-950: #101836;
+  --color-navy-900: #151F42;
+  --color-navy-800: #1B2756;
+  --color-navy-700: #23336D;
+  --color-lime-brand: #88D613;
+  --color-lime-hover: #9BE726;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    background-color: #151F42;
+    color: #FFFFFF;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-brand {
+    font-family: 'Oxanium', 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* GPU-composited tyre, parallax & mascot animations (transform & opacity only) */
+@keyframes tyre-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes tyre-roll-across {
+  0% {
+    transform: translate3d(-12%, 0, 0) rotate(-18deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes mascot-idle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scaleY(1);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0) scaleY(1.02);
+  }
+}
+
+@keyframes mascot-wobble {
+  0%, 100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes mascot-blink {
+  0%, 92%, 100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes tread-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes beacon-flash {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+.animate-tyre-spin {
+  animation: tyre-spin-slow 18s linear infinite;
+  will-change: transform;
+}
+
+.animate-tyre-spin-fast {
+  animation: tyre-spin-slow 3.5s linear infinite;
+  will-change: transform;
+}
+
+.animate-tyre-roll-in {
+  animation: tyre-roll-across 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-mascot-idle {
+  animation: mascot-idle 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform;
+}
+
+.animate-mascot-wobble {
+  animation: mascot-wobble 2.6s ease-in-out infinite;
+  transform-origin: center bottom;
+  will-change: transform;
+}
+
+.animate-mascot-blink {
+  animation: mascot-blink 4.5s ease-in-out infinite;
+  transform-origin: center center;
+}
+
+.animate-tread-marquee {
+  animation: tread-marquee 24s linear infinite;
+  will-change: transform;
+}
+
+.animate-beacon {
+  animation: beacon-flash 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-tyre-spin,
+  .animate-tyre-spin-fast,
+  .animate-tyre-roll-in,
+  .animate-mascot-idle,
+  .animate-mascot-wobble,
+  .animate-mascot-blink,
+  .animate-tread-marquee,
+  .animate-beacon {
+    animation: none !important;
+  }
+}
